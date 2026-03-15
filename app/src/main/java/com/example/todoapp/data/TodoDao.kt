@@ -13,6 +13,9 @@ interface TodoDao {
     @Query("SELECT * FROM todo_items ORDER BY id DESC")
     fun getAllTodos(): Flow<List<TodoItem>>
 
+    @Query("SELECT * FROM todo_items WHERE title LIKE '%' || :searchQuery || '%' OR description LIKE '%' || :searchQuery || '%' ORDER BY dueDate ASC, id DESC")
+    fun searchTodos(searchQuery: String): Flow<List<TodoItem>>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertTodo(todo: TodoItem)
 

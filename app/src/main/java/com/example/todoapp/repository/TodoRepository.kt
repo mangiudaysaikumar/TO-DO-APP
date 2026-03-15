@@ -8,6 +8,10 @@ class TodoRepository(private val todoDao: TodoDao) {
 
     val allTodos: Flow<List<TodoItem>> = todoDao.getAllTodos()
 
+    fun searchTodos(query: String): Flow<List<TodoItem>> {
+        return todoDao.searchTodos(query)
+    }
+
     suspend fun insert(todo: TodoItem) {
         todoDao.insertTodo(todo)
     }
